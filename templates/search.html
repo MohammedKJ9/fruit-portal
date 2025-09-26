@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Search - Fruit Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-light">
+  <div class="container mt-5">
+    <h2><i class="bi bi-search"></i> Search Fruits</h2>
+    <form method="POST" class="mb-3 d-flex">
+      <input type="text" name="keyword" class="form-control me-2" placeholder="Enter fruit">
+      <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Search</button>
+    </form>
+    {% if results is not none %}
+      <div class="row">
+      {% for name, info in results.items() %}
+        <div class="col-md-4">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/' + info['image']) }}" class="card-img-top" alt="{{ name }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ name.title() }}</h5>
+              <p class="card-text">{{ info['description'] }}</p>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+      {% if results|length == 0 %}
+        <p class="text-danger mt-3">No results found!</p>
+      {% endif %}
+    {% endif %}
+    <a href="/dashboard" class="btn btn-secondary mt-3"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+  </div>
+</body>
+</html>
